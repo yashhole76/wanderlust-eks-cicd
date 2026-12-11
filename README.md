@@ -7,7 +7,9 @@ GitHub -> Jenkins CI (Trivy scan -> Docker build -> Docker Hub)
        -> Jenkins CD (kubectl) -> Amazon EKS (ap-northeast-3) -> Prometheus + Grafana
 ```
 
-Application code is from [LondheShubham153/Wanderlust-Mega-Project](https://github.com/LondheShubham153/Wanderlust-Mega-Project) (MIT, see LICENSE).
+## Architecture
+
+![unchatred architecture](Screenshot/Architecture.jpeg)
 
 ## My changes
 - Rewrote the CI and CD pipelines without a shared library; CD deploys with kubectl
