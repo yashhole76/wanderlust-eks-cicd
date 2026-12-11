@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+    parameters { string(name: 'IMAGE_TAG', defaultValue: '', description: 'Image tag built by CI') }
+    environment {
+        AWS_REGION = 'ap-northeast-3'
+        CLUSTER = 'wanderlust'
+    }
+    stages {
+        stage('Deploy to EKS') {
+            steps {
+                sh '''
+                    test -n "$IMAGE_TAG"
+                    sed -i "s/IMAGE_TAG/$IMAGE_TAG/" kubernetes/backend.yaml kubernetes/frontend.yaml
+                    aws eks update-kubeconfig --region $AWS_REGION --name $CLUSTER
+                    kubectl apply -f kubernetes/
+                    kubectl rollout status deployment/backend-deployment -n wanderlust --timeout=300s
+                    kubectl rollout status deployment/frontend-deployment -n wanderlust --timeout=300s
+                '''
+            }
+        }
+    }
+    post {
+        success { emailext subject: "Deployed: Wanderlust ${params.IMAGE_TAG}", body: "${env.BUILD_URL}", to: '$DEFAULT_RECIPIENTS' }
+        failure { emailext subject: "Deploy failed: Wanderlust ${params.IMAGE_TAG}", body: "${env.BUILD_URL}", to: '$DEFAULT_RECIPIENTS' }
+    }
+}
