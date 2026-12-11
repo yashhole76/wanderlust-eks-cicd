@@ -9,7 +9,7 @@ GitHub -> Jenkins CI (Trivy scan -> Docker build -> Docker Hub)
 
 ## Architecture
 
-![Architecture](Screenshot/Architecture.jpeg)
+![Architecture](Screenshots/Architecture.jpeg)
 
 ## My changes
 - Rewrote the CI and CD pipelines without a shared library; CD deploys with kubectl
